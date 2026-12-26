@@ -1,5 +1,11 @@
 # DriverMasterPro (`v0.2 Foundation`)
 
+[![Project](assets/badges/project.svg)](https://github.com/grfzx0-star/DriverMasterPro)
+[![Platform](assets/badges/platform.svg)](https://github.com/grfzx0-star/DriverMasterPro/blob/main/DriverMasterPro.csproj)
+[![Language](assets/badges/language.svg)](https://github.com/grfzx0-star/DriverMasterPro/blob/main/DriverMasterPro.csproj)
+![License](assets/badges/license.svg)
+[![Status](assets/badges/status.svg)](https://github.com/grfzx0-star/DriverMasterPro)
+
 A Windows desktop inventory and diagnostic utility built with **C#**, **.NET 10**, and **WPF (MVVM)**.
 
 > **Current Status:** `v0.2 Foundation` — **Read-only** hardware/driver inspection, SQLite scan history, and rule-based diagnostics. Driver installation, updating, or rollback is **not** implemented yet.
