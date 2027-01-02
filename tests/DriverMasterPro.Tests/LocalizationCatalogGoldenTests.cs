@@ -37,7 +37,9 @@ public sealed class LocalizationCatalogGoldenTests
     {
         "PageTitles", "Subtitles", "ScanButtons", "DevicesLabels", "HealthyLabels",
         "ProblemLabels", "SearchLabels", "FilterLabels", "SearchTooltips", "EditionLabels",
-        "DashboardLabels", "InventoryLabels", "LanguageLabels", "ReadyMessages", "HistoryLabels"
+        "DashboardLabels", "InventoryLabels", "LanguageLabels", "ReadyMessages", "HistoryLabels",
+        "WorkspaceLabels", "SystemStatusLabels", "LocalDeviceLabels", "ReadOnlyMonitoringLabels",
+        "DeviceInventoryLabels", "HealthStatusLabels", "AttentionLabels"
     };
 
     private static readonly string[] JaggedTables = { "FilterOptions", "ColumnHeaders" };

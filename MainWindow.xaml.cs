@@ -667,6 +667,15 @@ public partial class MainWindow : Window
         DashboardButton.Content = strings.DashboardLabels;
         InventoryButton.Content = strings.InventoryLabels;
         LanguageLabel.Text = strings.LanguageLabels;
+
+        // F-05: the last seven navigation and card labels used to stay English in every language.
+        WorkspaceLabel.Text = strings.WorkspaceLabels;
+        SystemStatusLabel.Text = strings.SystemStatusLabels;
+        LocalDeviceLabel.Text = strings.LocalDeviceLabels;
+        ReadOnlyMonitoringLabel.Text = strings.ReadOnlyMonitoringLabels;
+        DeviceInventoryLabel.Text = strings.DeviceInventoryLabels;
+        HealthStatusLabel.Text = strings.HealthStatusLabels;
+        AttentionLabel.Text = strings.AttentionLabels;
         VersionLabel.Text = versionLabels[languageIndex];
 
         StatusText.Text = strings.ReadyMessages;

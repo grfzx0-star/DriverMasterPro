@@ -200,7 +200,7 @@
       </StackPanel>
      </Border>
 
-     <TextBlock Text="WORKSPACE"
+     <TextBlock x:Name="WorkspaceLabel" Text="WORKSPACE"
       Foreground="#728A9D" FontSize="10"
       FontWeight="Bold" Margin="5,0,0,10"/>
 
@@ -218,17 +218,17 @@
      <Border Height="1" Background="#34495B"
       Margin="0,20,0,18"/>
 
-     <TextBlock Text="SYSTEM STATUS"
+     <TextBlock x:Name="SystemStatusLabel" Text="SYSTEM STATUS"
       Foreground="#728A9D" FontSize="10"
       FontWeight="Bold" Margin="5,0,0,12"/>
 
      <Border Background="#172633"
       CornerRadius="10" Padding="11">
       <StackPanel>
-       <TextBlock Text="●  LOCAL DEVICE"
+       <TextBlock x:Name="LocalDeviceLabel" Text="●  LOCAL DEVICE"
         Foreground="#36D6D0" FontSize="11"
         FontWeight="Bold"/>
-       <TextBlock Text="Read-only monitoring"
+       <TextBlock x:Name="ReadOnlyMonitoringLabel" Text="Read-only monitoring"
         Foreground="#91A3B5" FontSize="10"
         Margin="0,5,0,0"/>
       </StackPanel>
@@ -349,7 +349,7 @@
      CornerRadius="13" Padding="17"
      Margin="0,0,9,0">
      <StackPanel>
-      <TextBlock Text="◈  DEVICE INVENTORY"
+      <TextBlock x:Name="DeviceInventoryLabel" Text="◈  DEVICE INVENTORY"
        Foreground="#36D6D0" FontSize="10"
        FontWeight="Bold"/>
       <TextBlock x:Name="DevicesLabel"
@@ -367,7 +367,7 @@
      CornerRadius="13" Padding="17"
      Margin="5,0">
      <StackPanel>
-      <TextBlock Text="✓  HEALTH STATUS"
+      <TextBlock x:Name="HealthStatusLabel" Text="✓  HEALTH STATUS"
        Foreground="#56D9A0" FontSize="10"
        FontWeight="Bold"/>
       <TextBlock x:Name="HealthyLabel"
@@ -385,7 +385,7 @@
      CornerRadius="13" Padding="17"
      Margin="9,0,0,0">
      <StackPanel>
-      <TextBlock Text="!  ATTENTION"
+      <TextBlock x:Name="AttentionLabel" Text="!  ATTENTION"
        Foreground="#F2B76D" FontSize="10"
        FontWeight="Bold"/>
       <TextBlock x:Name="ProblemLabel"

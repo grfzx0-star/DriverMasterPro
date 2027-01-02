@@ -22,4 +22,11 @@ public sealed record LocalizationStrings(
     string InventoryLabels,
     string LanguageLabels,
     string ReadyMessages,
-    string HistoryLabels);
+    string HistoryLabels,
+    string WorkspaceLabels,
+    string SystemStatusLabels,
+    string LocalDeviceLabels,
+    string ReadOnlyMonitoringLabels,
+    string DeviceInventoryLabels,
+    string HealthStatusLabels,
+    string AttentionLabels);
