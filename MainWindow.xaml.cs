@@ -106,6 +106,18 @@ public partial class MainWindow : Window
         {
             List<DeviceInfo> devices = await _scanner.ScanAsync(token);
             _diagnostics.EnrichAll(devices, _isArabic);
+            // F-10: an empty scan must never replace the last good inventory.
+            if (devices.Count == 0)
+            {
+                Trace.TraceWarning("[MainWindow] Scan returned no devices; snapshot was not saved.");
+                if (!_isClosed && IsLoaded)
+                {
+                    StatusText.Text = ScanEmptyNotSavedMessage();
+                }
+
+                return;
+            }
+
             await _database.SaveScanAsync(devices, token);
 
             // Ensure background work cannot update a closed or unloaded window
@@ -487,6 +499,16 @@ public partial class MainWindow : Window
                 "Analyse terminée : {0} appareils. Aucun pilote n’a été modifié.",
                 "Análisis completado: {0} dispositivos. No se modificó ningún controlador."),
             count);
+    }
+
+    private string ScanEmptyNotSavedMessage()
+    {
+        return Translate(
+            "Scan ohne Ergebnis: 0 Geräte. Der letzte Bestand bleibt erhalten, nichts wurde gespeichert.",
+            "فحص بدون نتيجة: 0 أجهزة. تم الإبقاء على آخر جرد ولم يتم حفظ شيء.",
+            "Scan returned no devices. The last inventory is kept and nothing was saved.",
+            "Analyse sans résultat : 0 appareil. Le dernier inventaire est conservé et rien n’a été enregistré.",
+            "Análisis sin resultado: 0 dispositivos. Se conserva el último inventario y no se guardó nada.");
     }
 
     private string FreshScanHistoryUnavailableMessage()

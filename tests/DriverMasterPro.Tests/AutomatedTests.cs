@@ -164,6 +164,44 @@ public sealed class MainWindowDiagnosticsIntegrationTests
         Assert.Null(threadException);
     }
 
+    [Fact]
+    public void ScanButton_DoesNotSaveAnEmptyScanAndWarns()
+    {
+        Exception? threadException = null;
+        var thread = new Thread(() =>
+        {
+            try
+            {
+                var database = new StubDatabaseService();
+                var window = new MainWindow(
+                    new EmptyDeviceScanner(),
+                    database,
+                    new RuleBasedDiagnosticsService(),
+                    new InMemorySettingsService());
+
+                window.Show();
+                var scanButton = Assert.IsType<Button>(window.FindName("ScanButton"));
+                scanButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent, scanButton));
+
+                Assert.Empty(database.SavedDevices);
+                var status = Assert.IsType<TextBlock>(window.FindName("StatusText"));
+                Assert.Contains("Scan ohne Ergebnis", status.Text);
+
+                window.Close();
+            }
+            catch (Exception exception)
+            {
+                threadException = exception;
+            }
+        });
+
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        thread.Join();
+
+        Assert.Null(threadException);
+    }
+
     private sealed class StubDeviceScanner(DeviceInfo device) : IDeviceScanner
     {
         public Task<List<DeviceInfo>> ScanAsync(CancellationToken cancellationToken = default)
