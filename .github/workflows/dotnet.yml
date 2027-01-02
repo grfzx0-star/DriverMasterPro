@@ -249,7 +249,14 @@ jobs:
           --self-contained true
           -p:PublishSingleFile=true
           -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:DebugType=none
           --output publish
+
+      - name: Add README.txt to the package
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Copy-Item README.md ".\publish\README.txt" -Force
+          Remove-Item ".\publish\*.pdb" -ErrorAction SilentlyContinue
 
       - name: Package and compute SHA-256
         run: |
