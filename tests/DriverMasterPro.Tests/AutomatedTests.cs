@@ -202,6 +202,47 @@ public sealed class MainWindowDiagnosticsIntegrationTests
         Assert.Null(threadException);
     }
 
+    [Fact]
+    public void LanguageSwitch_UpdatesDiagnosticHeaderWithoutSelectingARow()
+    {
+        Exception? threadException = null;
+        var thread = new Thread(() =>
+        {
+            try
+            {
+                var window = new MainWindow(
+                    new EmptyDeviceScanner(),
+                    new StubDatabaseService(),
+                    new RuleBasedDiagnosticsService(),
+                    new InMemorySettingsService());
+
+                window.Show();
+                var languageBox = Assert.IsType<ComboBox>(window.FindName("LanguageBox"));
+                var expander = Assert.IsType<Expander>(window.FindName("DiagnosticDetailsExpander"));
+
+                languageBox.SelectedIndex = 2;
+
+                Assert.Equal("Device diagnostics", expander.Header?.ToString());
+
+                languageBox.SelectedIndex = 0;
+
+                Assert.Equal("Gerätediagnose", expander.Header?.ToString());
+
+                window.Close();
+            }
+            catch (Exception exception)
+            {
+                threadException = exception;
+            }
+        });
+
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        thread.Join();
+
+        Assert.Null(threadException);
+    }
+
     private sealed class StubDeviceScanner(DeviceInfo device) : IDeviceScanner
     {
         public Task<List<DeviceInfo>> ScanAsync(CancellationToken cancellationToken = default)

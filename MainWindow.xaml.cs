@@ -377,6 +377,21 @@ public partial class MainWindow : Window
         UpdateDiagnosticDetails();
     }
 
+    /// <summary>
+    /// F-22: the expander header must follow the active language even when no row is
+    /// selected. UpdateDiagnosticDetails() returns early in that case, so the header
+    /// kept the text of the previous language after a language switch.
+    /// </summary>
+    private void ApplyDiagnosticHeaderText()
+    {
+        DiagnosticDetailsExpander.Header = Translate(
+            "Gerätediagnose",
+            "تشخيص الجهاز",
+            "Device diagnostics",
+            "Diagnostic de l’appareil",
+            "Diagnóstico del dispositivo");
+    }
+
     private void UpdateDiagnosticDetails()
     {
         if (DiagnosticDetailsExpander is null || DevicesGrid is null)
@@ -396,12 +411,7 @@ public partial class MainWindow : Window
             ? Translate("Nicht verfügbar", "غير متاح", "Unavailable", "Indisponible", "No disponible")
             : device.Status;
 
-        DiagnosticDetailsExpander.Header = Translate(
-            "Gerätediagnose",
-            "تشخيص الجهاز",
-            "Device diagnostics",
-            "Diagnostic de l’appareil",
-            "Diagnóstico del dispositivo");
+        ApplyDiagnosticHeaderText();
         DiagnosticDeviceText.Text = $"{device.Name} — {device.Manufacturer}";
         DiagnosticStatusText.Text = string.Format(
             Translate(
@@ -649,6 +659,7 @@ public partial class MainWindow : Window
 
         _diagnostics.EnrichAll(_inventoryVm.Devices, _isArabic);
         _inventoryVm.RefreshFilteredDevices();
+        ApplyDiagnosticHeaderText();
         UpdateDiagnosticDetails();
         RefreshHistoryLabels();
         UpdateInventoryStateText();
