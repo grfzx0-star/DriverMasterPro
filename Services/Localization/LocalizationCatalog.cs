@@ -22,7 +22,14 @@ internal static class LocalizationCatalog
             InventoryLabels: "Geräteübersicht",
             LanguageLabels: "Sprache / Language",
             ReadyMessages: "Bereit.",
-            HistoryLabels: "Scan-Verlauf:"
+            HistoryLabels: "Scan-Verlauf:",
+            WorkspaceLabels: "ARBEITSBEREICH",
+            SystemStatusLabels: "SYSTEMSTATUS",
+            LocalDeviceLabels: "●  LOKALES GERÄT",
+            ReadOnlyMonitoringLabels: "Nur-Lese-Überwachung",
+            DeviceInventoryLabels: "◈  GERÄTEBESTAND",
+            HealthStatusLabels: "✓  GESUNDHEITSSTATUS",
+            AttentionLabels: "!  ACHTUNG"
         ),
         new(
             PageTitles: "لوحة معلومات النظام",
@@ -41,7 +48,14 @@ internal static class LocalizationCatalog
             InventoryLabels: "قائمة الأجهزة",
             LanguageLabels: "اللغة",
             ReadyMessages: "جاهز.",
-            HistoryLabels: "سجل الفحوصات:"
+            HistoryLabels: "سجل الفحوصات:",
+            WorkspaceLabels: "مساحة العمل",
+            SystemStatusLabels: "حالة النظام",
+            LocalDeviceLabels: "●  الجهاز المحلي",
+            ReadOnlyMonitoringLabels: "مراقبة للقراءة فقط",
+            DeviceInventoryLabels: "◈  جرد الأجهزة",
+            HealthStatusLabels: "✓  حالة السلامة",
+            AttentionLabels: "!  تنبيه"
         ),
         new(
             PageTitles: "System Dashboard",
@@ -60,7 +74,14 @@ internal static class LocalizationCatalog
             InventoryLabels: "Device inventory",
             LanguageLabels: "Language",
             ReadyMessages: "Ready.",
-            HistoryLabels: "Scan history:"
+            HistoryLabels: "Scan history:",
+            WorkspaceLabels: "WORKSPACE",
+            SystemStatusLabels: "SYSTEM STATUS",
+            LocalDeviceLabels: "●  LOCAL DEVICE",
+            ReadOnlyMonitoringLabels: "Read-only monitoring",
+            DeviceInventoryLabels: "◈  DEVICE INVENTORY",
+            HealthStatusLabels: "✓  HEALTH STATUS",
+            AttentionLabels: "!  ATTENTION"
         ),
         new(
             PageTitles: "Tableau de bord",
@@ -79,7 +100,14 @@ internal static class LocalizationCatalog
             InventoryLabels: "Inventaire des appareils",
             LanguageLabels: "Langue",
             ReadyMessages: "Prêt.",
-            HistoryLabels: "Historique des analyses :"
+            HistoryLabels: "Historique des analyses :",
+            WorkspaceLabels: "ESPACE DE TRAVAIL",
+            SystemStatusLabels: "ÉTAT DU SYSTÈME",
+            LocalDeviceLabels: "●  APPAREIL LOCAL",
+            ReadOnlyMonitoringLabels: "Surveillance en lecture seule",
+            DeviceInventoryLabels: "◈  INVENTAIRE DES APPAREILS",
+            HealthStatusLabels: "✓  ÉTAT DE SANTÉ",
+            AttentionLabels: "!  ATTENTION"
         ),
         new(
             PageTitles: "Panel del sistema",
@@ -98,7 +126,14 @@ internal static class LocalizationCatalog
             InventoryLabels: "Inventario de dispositivos",
             LanguageLabels: "Idioma",
             ReadyMessages: "Listo.",
-            HistoryLabels: "Historial de análisis:"
+            HistoryLabels: "Historial de análisis:",
+            WorkspaceLabels: "ÁREA DE TRABAJO",
+            SystemStatusLabels: "ESTADO DEL SISTEMA",
+            LocalDeviceLabels: "●  DISPOSITIVO LOCAL",
+            ReadOnlyMonitoringLabels: "Supervisión de solo lectura",
+            DeviceInventoryLabels: "◈  INVENTARIO DE DISPOSITIVOS",
+            HealthStatusLabels: "✓  ESTADO DE SALUD",
+            AttentionLabels: "!  ATENCIÓN"
         ),
     };
 }
