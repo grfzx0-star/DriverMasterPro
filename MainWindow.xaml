@@ -500,19 +500,40 @@
 
      <DataGrid.Columns>
       <DataGridTextColumn Header="Gerät"
-       Binding="{Binding Name}" Width="2*"/>
+       Binding="{Binding Name}" Width="2*" MinWidth="140">
+       <DataGridTextColumn.ElementStyle>
+        <Style TargetType="TextBlock">
+         <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+         <Setter Property="ToolTip" Value="{Binding Name}"/>
+        </Style>
+       </DataGridTextColumn.ElementStyle>
+      </DataGridTextColumn>
       <DataGridTextColumn Header="Hersteller"
-       Binding="{Binding Manufacturer}" Width="*"/>
+       Binding="{Binding Manufacturer}" Width="*" MinWidth="90">
+       <DataGridTextColumn.ElementStyle>
+        <Style TargetType="TextBlock">
+         <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+         <Setter Property="ToolTip" Value="{Binding Manufacturer}"/>
+        </Style>
+       </DataGridTextColumn.ElementStyle>
+      </DataGridTextColumn>
       <DataGridTextColumn Header="WMI-Status"
-       Binding="{Binding Status}" Width="*"/>
+       Binding="{Binding Status}" Width="*" MinWidth="80"/>
       <DataGridTextColumn Header="Problemcode"
-       Binding="{Binding ProblemCode}" Width="*"/>
+       Binding="{Binding ProblemCode}" Width="*" MinWidth="70"/>
       <DataGridTextColumn Header="Bewertung"
-       Binding="{Binding Health}" Width="*"/>
+       Binding="{Binding Health}" Width="*" MinWidth="110"/>
       <DataGridTextColumn Header="Schweregrad"
-       Binding="{Binding DiagnosticSeverity}" Width="*"/>
+       Binding="{Binding DiagnosticSeverity}" Width="*" MinWidth="90"/>
       <DataGridTextColumn Header="Gemeldeter Befund"
-       Binding="{Binding DiagnosticSummary}" Width="2*"/>
+       Binding="{Binding DiagnosticSummary}" Width="3*" MinWidth="220">
+       <DataGridTextColumn.ElementStyle>
+        <Style TargetType="TextBlock">
+         <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+         <Setter Property="ToolTip" Value="{Binding DiagnosticSummary}"/>
+        </Style>
+       </DataGridTextColumn.ElementStyle>
+      </DataGridTextColumn>
      </DataGrid.Columns>
     </DataGrid>
    </Border>
