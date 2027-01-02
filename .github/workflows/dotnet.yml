@@ -6,6 +6,8 @@ on:
       - feature/v0.2-foundation
       - main
       - 'fix/**'
+    tags:
+      - 'v*'
 
   pull_request:
     branches:
@@ -214,3 +216,75 @@ jobs:
           path: ${{ env.WMI_TRX_DIR }}/**/*.trx
           if-no-files-found: warn
           retention-days: 14
+
+  release:
+    name: Release package (Windows / .NET 10 / win-x64)
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-latest
+    timeout-minutes: 30
+    needs:
+      - build-and-test
+      - wmi-integration
+    permissions:
+      contents: write
+
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Publish self-contained win-x64
+        run: >
+          dotnet publish .\DriverMasterPro.csproj
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          --output publish
+
+      - name: Package and compute SHA-256
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = $env:GITHUB_REF_NAME
+          $zip = "DriverMasterPro-$tag-win-x64.zip"
+          Compress-Archive -Path .\publish\* -DestinationPath $zip -Force
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash
+          "$hash  $zip" | Out-File -FilePath "$zip.sha256" -Encoding ascii
+          "ZIP_NAME=$zip" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "ZIP_SHA256=$hash" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "SHA256($zip) = $hash"
+
+      - name: Upload release artefacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-${{ github.ref_name }}
+          path: |
+            DriverMasterPro-${{ github.ref_name }}-win-x64.zip
+            DriverMasterPro-${{ github.ref_name }}-win-x64.zip.sha256
+          retention-days: 30
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = $env:GITHUB_REF_NAME
+          $zip = $env:ZIP_NAME
+          $notes = "docs/RELEASE_NOTES_$tag.md"
+          if (Test-Path $notes) {
+            $body = (Get-Content -LiteralPath $notes -Raw).Replace('{{SHA256}}', $env:ZIP_SHA256)
+            $bodyFile = Join-Path $env:RUNNER_TEMP "release-notes-$tag.md"
+            Set-Content -LiteralPath $bodyFile -Value $body -Encoding utf8
+            gh release create $tag $zip "$zip.sha256" --title "DriverMasterPro $tag" --notes-file $bodyFile
+          } else {
+            gh release create $tag $zip "$zip.sha256" --title "DriverMasterPro $tag" --notes "SHA-256: $env:ZIP_SHA256"
+          }
