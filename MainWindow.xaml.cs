@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Windows;
@@ -106,6 +107,18 @@ public partial class MainWindow : Window
         {
             List<DeviceInfo> devices = await _scanner.ScanAsync(token);
             _diagnostics.EnrichAll(devices, _isArabic);
+            // F-10: an empty scan must never replace the last good inventory.
+            if (devices.Count == 0)
+            {
+                Trace.TraceWarning("[MainWindow] Scan returned no devices; snapshot was not saved.");
+                if (!_isClosed && IsLoaded)
+                {
+                    StatusText.Text = ScanEmptyNotSavedMessage();
+                }
+
+                return;
+            }
+
             await _database.SaveScanAsync(devices, token);
 
             // Ensure background work cannot update a closed or unloaded window
@@ -261,7 +274,7 @@ public partial class MainWindow : Window
                 "{0} — {1} devices",
                 "{0} — {1} appareils",
                 "{0} — {1} dispositivos"),
-            snapshot.ScanTimeUtc,
+            ScanTimeFormatter.Format(snapshot.ScanTimeUtc, CurrentCulture()),
             snapshot.DeviceCount);
 
     private void SnapshotHistoryBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -296,7 +309,7 @@ public partial class MainWindow : Window
 
     private void UpdateInventoryStateText()
     {
-        string timestamp = _inventoryVm.ScanTimeUtc ?? "";
+        string timestamp = ScanTimeFormatter.Format(_inventoryVm.ScanTimeUtc, CurrentCulture());
         InventoryStateText.Text = _inventoryVm.DisplayState switch
         {
             InventoryDisplayState.Fresh when !string.IsNullOrEmpty(timestamp) => string.Format(
@@ -433,6 +446,19 @@ public partial class MainWindow : Window
         DiagnosticDetailsExpander.IsExpanded = true;
     }
 
+    /// <summary>
+    /// Culture used to render the local scan time for the active language (F-19).
+    /// ar-EG rather than ar-SA: ar-SA defaults to the Hijri calendar.
+    /// </summary>
+    private CultureInfo CurrentCulture() => _languageIndex switch
+    {
+        1 => CultureInfo.GetCultureInfo("ar-EG"),
+        2 => CultureInfo.GetCultureInfo("en-US"),
+        3 => CultureInfo.GetCultureInfo("fr-FR"),
+        4 => CultureInfo.GetCultureInfo("es-ES"),
+        _ => CultureInfo.GetCultureInfo("de-DE")
+    };
+
     private string Translate(string de, string ar, string en, string fr, string es)
     {
         return _languageIndex switch
@@ -487,6 +513,16 @@ public partial class MainWindow : Window
                 "Analyse terminée : {0} appareils. Aucun pilote n’a été modifié.",
                 "Análisis completado: {0} dispositivos. No se modificó ningún controlador."),
             count);
+    }
+
+    private string ScanEmptyNotSavedMessage()
+    {
+        return Translate(
+            "Scan ohne Ergebnis: 0 Geräte. Der letzte Bestand bleibt erhalten, nichts wurde gespeichert.",
+            "فحص بدون نتيجة: 0 أجهزة. تم الإبقاء على آخر جرد ولم يتم حفظ شيء.",
+            "Scan returned no devices. The last inventory is kept and nothing was saved.",
+            "Analyse sans résultat : 0 appareil. Le dernier inventaire est conservé et rien n’a été enregistré.",
+            "Análisis sin resultado: 0 dispositivos. Se conserva el último inventario y no se guardó nada.");
     }
 
     private string FreshScanHistoryUnavailableMessage()

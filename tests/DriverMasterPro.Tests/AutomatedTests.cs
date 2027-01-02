@@ -147,7 +147,45 @@ public sealed class MainWindowDiagnosticsIntegrationTests
                 Assert.Equal(DiagnosticOutcome.Critical, device.Diagnostics?.Outcome);
                 Assert.Single(grid.Items);
                 Assert.True(details.IsExpanded);
-                Assert.Contains("CM_PROB_DEVICE_PROBLEM", evidence.Text);
+                Assert.Contains("CM_PROB_FAILED_POST_START", evidence.Text);
+
+                window.Close();
+            }
+            catch (Exception exception)
+            {
+                threadException = exception;
+            }
+        });
+
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        thread.Join();
+
+        Assert.Null(threadException);
+    }
+
+    [Fact]
+    public void ScanButton_DoesNotSaveAnEmptyScanAndWarns()
+    {
+        Exception? threadException = null;
+        var thread = new Thread(() =>
+        {
+            try
+            {
+                var database = new StubDatabaseService();
+                var window = new MainWindow(
+                    new EmptyDeviceScanner(),
+                    database,
+                    new RuleBasedDiagnosticsService(),
+                    new InMemorySettingsService());
+
+                window.Show();
+                var scanButton = Assert.IsType<Button>(window.FindName("ScanButton"));
+                scanButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent, scanButton));
+
+                Assert.Empty(database.SavedDevices);
+                var status = Assert.IsType<TextBlock>(window.FindName("StatusText"));
+                Assert.Contains("Scan ohne Ergebnis", status.Text);
 
                 window.Close();
             }
@@ -853,6 +891,17 @@ public sealed class RuleBasedDiagnosticsTests
         Assert.Contains("No automatic fix is suggested", report.SafeRecommendation);
     }
 
+    [Theory]
+    [InlineData(24u, "CM_PROB_DEVICE_NOT_THERE")]
+    [InlineData(41u, "CM_PROB_LEGACY_SERVICE_NO_DEVICES")]
+    [InlineData(43u, "CM_PROB_FAILED_POST_START")]
+    public void Resolve_UsesMicrosoftSymbolNameForKnownCodes(uint problemCode, string expectedSymbol)
+    {
+        var report = _diagnostics.Resolve(problemCode);
+
+        Assert.Contains(expectedSymbol, report.Evidence);
+    }
+
     [Fact]
     public void Resolve_LeavesMissingProblemCodeUnknownEvenWhenStatusIsOk()
     {
@@ -878,7 +927,7 @@ public sealed class RuleBasedDiagnosticsTests
         var report = _diagnostics.Resolve(43u);
 
         Assert.Equal(DiagnosticOutcome.Critical, report.Outcome);
-        Assert.Contains("CM_PROB_DEVICE_PROBLEM", report.Evidence);
+        Assert.Contains("CM_PROB_FAILED_POST_START", report.Evidence);
         Assert.Contains("does not identify the underlying cause", report.SafeRecommendation);
     }
 

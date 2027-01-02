@@ -66,8 +66,88 @@
    <Setter Property="Background" Value="#172330"/>
    <Setter Property="Foreground" Value="#F4F7FB"/>
    <Setter Property="BorderBrush" Value="#34495B"/>
-   <Setter Property="Padding" Value="5"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Padding" Value="8,0"/>
+   <Setter Property="SnapsToDevicePixels" Value="True"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ComboBox">
+      <Grid>
+       <ToggleButton x:Name="DropDownToggle"
+        Focusable="False"
+        ClickMode="Press"
+        IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+        Background="{TemplateBinding Background}"
+        BorderBrush="{TemplateBinding BorderBrush}"
+        BorderThickness="{TemplateBinding BorderThickness}">
+        <ToggleButton.Template>
+         <ControlTemplate TargetType="ToggleButton">
+          <Border Background="{TemplateBinding Background}"
+           BorderBrush="{TemplateBinding BorderBrush}"
+           BorderThickness="{TemplateBinding BorderThickness}"
+           CornerRadius="4">
+           <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center"
+            Margin="0,0,10,0" Text="&#x25BE;" FontSize="12" Foreground="#AABAC9"/>
+          </Border>
+         </ControlTemplate>
+        </ToggleButton.Template>
+       </ToggleButton>
+
+       <ContentPresenter x:Name="SelectionPresenter"
+        IsHitTestVisible="False"
+        Margin="{TemplateBinding Padding}"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Center"
+        Content="{TemplateBinding SelectionBoxItem}"
+        ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+        ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+        TextElement.Foreground="{TemplateBinding Foreground}"/>
+
+       <Popup x:Name="PART_Popup"
+        Placement="Bottom"
+        IsOpen="{TemplateBinding IsDropDownOpen}"
+        AllowsTransparency="True"
+        Focusable="False"
+        PopupAnimation="Slide">
+        <Border Background="#172330"
+         BorderBrush="#34495B"
+         BorderThickness="1"
+         CornerRadius="4"
+         MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+         MaxHeight="{TemplateBinding MaxDropDownHeight}">
+         <ScrollViewer CanContentScroll="True">
+          <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+         </ScrollViewer>
+        </Border>
+       </Popup>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsEnabled" Value="False">
+        <Setter TargetName="DropDownToggle" Property="Opacity" Value="0.55"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
   </Style>
+
+  <Style TargetType="ComboBoxItem">
+   <Setter Property="Background" Value="#172330"/>
+   <Setter Property="Foreground" Value="#F4F7FB"/>
+   <Setter Property="Padding" Value="10,7"/>
+   <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+   <Style.Triggers>
+    <Trigger Property="IsHighlighted" Value="True">
+     <Setter Property="Background" Value="#263B4B"/>
+     <Setter Property="Foreground" Value="#36D6D0"/>
+    </Trigger>
+    <Trigger Property="IsSelected" Value="True">
+     <Setter Property="Background" Value="#263B4B"/>
+     <Setter Property="Foreground" Value="#36D6D0"/>
+    </Trigger>
+   </Style.Triggers>
+  </Style>
+
 
   <Style TargetType="DataGridColumnHeader">
    <Setter Property="Background" Value="#192A39"/>
