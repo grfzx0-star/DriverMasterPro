@@ -19,7 +19,7 @@ A Windows desktop inventory and diagnostic utility built with **C#**, **.NET 10*
 ### Testing & CI Scope
 
 * **Unit & Integration Tests:** Executed automatically in GitHub Actions CI on pushes and pull requests.
-* **Live WMI Tests:** Require a live Windows hardware/WMI environment and are not part of standard hosted CI runs. Verify live WMI behavior locally before claiming hardware-level coverage.
+* **Live WMI Tests:** Run in hosted CI as the `wmi-integration` job on `windows-latest` (`.github/workflows/dotnet.yml`), which provides a real WMI environment. Verify hardware-specific behavior locally before claiming hardware-level coverage.
 
 ---
 
